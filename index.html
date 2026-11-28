@@ -2,720 +2,127 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aventura do Gabriel 💖</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap');
-
-    :root {
-      --primary: #ff4d6d;
-      --primary-dark: #c9184a;
-      --text: #590d22;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     body {
-      font-family: 'Quicksand', sans-serif;
-      background: linear-gradient(180deg, #ffccd5 0%, #fff0f3 100%);
-      color: var(--text);
+      font-family: system-ui, sans-serif;
+      background: #ffd6e0;
+      color: #590d22;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      overflow-x: hidden;
+      padding: 12px;
     }
-
-    .game-wrapper {
+    .box {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       background: #fff;
-      border-radius: 24px;
-      box-shadow: 0 18px 45px rgba(201, 24, 74, 0.16);
-      border: 3px solid #ffb3c1;
+      border: 3px solid #ff8fa3;
+      border-radius: 20px;
       overflow: hidden;
-      position: relative;
     }
-
-    .hud {
+    .topo {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px;
-      background: linear-gradient(90deg, #fff0f3, #ffe5ec);
-      border-bottom: 2px solid #ffccd5;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hud-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hud-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .progress-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #fff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 2px solid #ffb3c1;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .progress-bar-bg {
-      width: 110px;
-      height: 10px;
+      padding: 12px 18px;
       background: #ffe5ec;
-      border-radius: 999px;
-      overflow: hidden;
+      font-weight: 700;
     }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff758f, #ff4d6d);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .sound-btn {
-      background: #fff;
-      border: 2px solid #ffb3c1;
-      color: var(--primary-dark);
-      border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s;
-    }
-
-    .sound-btn:hover {
-      transform: scale(1.08);
-    }
-
-    .canvas-container {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 7;
-      min-height: 270px;
-      background: linear-gradient(180deg, #ffd6e0 0%, #ffe8d6 68%, #f8edeb 100%);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .overlay {
+    .tela { position: relative; width: 100%; aspect-ratio: 16/7; background: #ffe8d6; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .sobreposto {
       position: absolute;
       inset: 0;
-      background: rgba(255, 240, 243, 0.88);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 240, 243, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
-      z-index: 10;
-      transition: opacity 0.25s ease;
+      padding: 20px;
+      gap: 12px;
     }
-
-    .overlay.hidden {
-      display: none;
-    }
-
-    .overlay h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2.3rem);
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .overlay p {
-      font-size: 1rem;
-      max-width: 480px;
-      margin-bottom: 20px;
-      line-height: 1.5;
-      color: #800f2f;
-      font-weight: 600;
-    }
-
+    .escondido { display: none !important; }
     .btn {
-      font-family: 'Fredoka', sans-serif;
-      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      background: #ff4d6d;
       color: #fff;
       border: none;
-      padding: 13px 28px;
-      font-size: 1.1rem;
-      font-weight: 600;
+      padding: 12px 24px;
       border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 12px 24px rgba(255, 77, 109, 0.45);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-secondary {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 2px solid #ffb3c1;
-      box-shadow: none;
-      font-size: 0.95rem;
-      padding: 10px 20px;
-    }
-
-    .kiss-action-bar {
-      position: absolute;
-      bottom: 14px;
-      right: 16px;
-      z-index: 8;
-      display: none;
-      gap: 8px;
-    }
-
-    .kiss-action-bar.visible {
-      display: flex;
-    }
-
-    .letter-modal {
-      position: absolute;
+    .carta {
+      position: fixed;
       inset: 0;
-      background: rgba(89, 13, 34, 0.55);
-      backdrop-filter: blur(5px);
+      background: rgba(89, 13, 34, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 20;
+      z-index: 30;
     }
-
-    .letter-modal.visible {
-      display: flex;
-    }
-
-    .letter-card {
+    .carta.aberta { display: flex; }
+    .carta-caixa {
       background: #fffdf9;
       border: 3px solid #ff8fa3;
-      border-radius: 22px;
-      max-width: 560px;
+      border-radius: 18px;
+      max-width: 500px;
       width: 100%;
-      max-height: 92%;
-      overflow-y: auto;
-      padding: 26px 28px;
+      padding: 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(89, 13, 34, 0.35);
-      position: relative;
-      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-
-    @keyframes popIn {
-      0% { transform: scale(0.85); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .letter-badge {
-      display: inline-block;
-      background: #ffe5ec;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .letter-card h2 {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--primary-dark);
-      font-size: 1.65rem;
-      margin-bottom: 14px;
-    }
-
-    .letter-body {
-      font-size: 1.02rem;
-      line-height: 1.68;
-      color: #4a1525;
+    .carta-texto {
       text-align: left;
       background: #fff5f7;
-      padding: 18px;
-      border-radius: 14px;
-      border: 1px dashed #ffb3c1;
-      margin-bottom: 18px;
-    }
-
-    .letter-body p + p {
-      margin-top: 12px;
-    }
-
-    .letter-signature {
-      text-align: right;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      color: var(--primary);
-      margin-top: 14px;
-    }
-
-    .letter-buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .footer-hint {
-      padding: 10px 18px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: #a4133c;
-      background: #fff0f3;
-      border-top: 1px solid #ffccd5;
-      font-weight: 600;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 14px 0;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-
-  <div class="game-wrapper">
-    <div class="hud">
-      <div class="hud-title">🎂 Aventura de Aniversário do Gabriel</div>
-      <div class="hud-controls">
-        <div class="progress-box">
-          <span>🪨 Pedras: <strong id="scoreText">0</strong>/25</span>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progressBar"></div>
-          </div>
-        </div>
-        <button class="sound-btn" id="soundToggle" type="button" title="Ativar/Desativar som">🔊</button>
-      </div>
+  <div class="box">
+    <div class="topo">
+      <span>🎂 Aniversário do Gabriel</span>
+      <span>🪨 Pedras: <strong id="pontos">0</strong>/25</span>
     </div>
-
-    <div class="canvas-container" id="gameContainer">
-      <canvas id="gameCanvas" width="820" height="360"></canvas>
-
-      <div class="overlay" id="startOverlay">
-        <h1>Feliz Aniversário, Gabriel! 🎉</h1>
-        <p>Ajude o Gabriel a pular <strong>25 pedras</strong> no caminho para encontrar a Clara e desbloquear sua surpresa especial!</p>
-        <button class="btn" id="startBtn" type="button">Começar Aventura 💖</button>
+    <div class="tela" onclick="pular()">
+      <canvas id="jogo" width="780" height="340"></canvas>
+      <div class="sobreposto" id="inicioTela">
+        <h2>Feliz Aniversário, Gabriel! 🎉</h2>
+        <p>Pule <strong>25 pedras</strong> para encontrar a Clara e abrir sua mensagem!</p>
+        <button class="btn" type="button" onclick="event.stopPropagation(); comecar()">Começar Aventura 💖</button>
       </div>
-
-      <div class="overlay hidden" id="gameOverOverlay">
-        <h1>Ops! Tropeçou na pedra 😅</h1>
-        <p id="failMessage">Você pulou 0 de 25 pedras. Não desista, a Clara está te esperando!</p>
-        <button class="btn" id="retryBtn" type="button">Tentar Novamente 💪</button>
+      <div class="sobreposto escondido" id="fimTela">
+        <h2>Ops! Tropeçou 😅</h2>
+        <p id="msgFim">Tente de novo!</p>
+        <button class="btn" type="button" onclick="event.stopPropagation(); comecar()">Tentar Novamente 💪</button>
       </div>
-
-      <div class="kiss-action-bar" id="kissActionBar">
-        <button class="btn" id="openLetterNowBtn" type="button" style="padding: 9px 18px; font-size: 0.95rem;">Abrir Carta 💌</button>
-      </div>
-
-      <div class="letter-modal" id="letterModal">
-        <div class="letter-card">
-          <span class="letter-badge">💌 Surpresa Desbloqueada!</span>
-          <h2>Feliz Aniversário, Meu Amor! 🎂❤️</h2>
-          <div class="letter-body">
-            <!-- EDITE AQUI A SUA MENSAGEM ROMÂNTICA PARA O GABRIEL! -->
-            <p>Oi, Gabriel! Se você chegou até aqui, conseguiu vencer todos os obstáculos — exatamente como faz na vida, com esse seu jeito incrível que me faz admirar você cada dia mais.</p>
-            <p>Hoje é o seu dia, e eu só quero agradecer por cada risada, cada abraço e por tornar os meus dias muito mais leves e felizes. Que esse novo ciclo realize todos os seus sonhos!</p>
-            <p>Eu te amo infinitamente! Feliz aniversário! 💖✨</p>
-            <div class="letter-signature">Com todo o meu amor, Clara 💕</div>
-          </div>
-          <div class="letter-buttons">
-            <button class="btn btn-secondary" id="replayKissBtn" type="button">Rever o Beijo 💑</button>
-            <button class="btn" id="playAgainBtn" type="button">Jogar de Novo 🔄</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-hint">
-      Pressione <strong>ESPAÇO</strong>, <strong>SETA PARA CIMA</strong> ou <strong>TOQUE NA TELA</strong> para pular
     </div>
   </div>
 
-  <script>
-    const CONFIG = {
-      targetScore: 25,
-      gravity: 0.68,
-      jumpForce: -13.2,
-      baseSpeed: 5.4,
-      maxSpeed: 8.6
-    };
+  <div class="carta" id="modalCarta">
+    <div class="carta-caixa">
+      <h2>Feliz Aniversário, Meu Amor! 🎂❤️</h2>
+      <div class="carta-texto">
+        <!-- EDITE AQUI A SUA MENSAGEM PARA O GABRIEL -->
+        <p>Parabéns, Gabriel! Você venceu as 25 pedras e chegou até a Clara.</p>
+        <p>Que o seu novo ano seja cheio de alegria, conquistas e muito amor. Eu te amo!</p>
+        <p><strong>Com amor, Clara 💕</strong></p>
+      </div>
+      <button class="btn" type="button" onclick="comecar()">Jogar de Novo 🔄</button>
+    </div>
+  </div>
 
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const scoreText = document.getElementById('scoreText');
-    const progressBar = document.getElementById('progressBar');
-    const startOverlay = document.getElementById('startOverlay');
-    const gameOverOverlay = document.getElementById('gameOverOverlay');
-    const failMessage = document.getElementById('failMessage');
-    const letterModal = document.getElementById('letterModal');
-    const kissActionBar = document.getElementById('kissActionBar');
-    const soundToggle = document.getElementById('soundToggle');
+  <script src="jogo.js"></script>
+</body>
+</html>
 
-    // Helper compatível com todos os navegadores
-    function roundRectPath(c, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      c.beginPath();
-      c.moveTo(x + radius, y);
-      c.arcTo(x + w, y, x + w, y + h, radius);
-      c.arcTo(x + w, y + h, x, y + h, radius);
-      c.arcTo(x, y + h, x, y, radius);
-      c.arcTo(x, y, x + w, y, radius);
-      c.closePath();
-    }
-
-    let soundEnabled = true;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let audioCtx = null;
-
-    function ensureAudio() {
-      if (!soundEnabled || !AudioCtx) return null;
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playTone(freq, type, duration, delay = 0, volume = 0.12) {
-      try {
-        const ac = ensureAudio();
-        if (!ac) return;
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
-
-        gain.gain.setValueAtTime(volume, ac.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + duration);
-
-        osc.connect(gain);
-        gain.connect(ac.destination);
-        osc.start(ac.currentTime + delay);
-        osc.stop(ac.currentTime + delay + duration);
-      } catch (_) {}
-    }
-
-    function playJumpSound() {
-      playTone(360, 'sine', 0.12, 0, 0.12);
-      playTone(540, 'sine', 0.14, 0.05, 0.1);
-    }
-
-    function playScoreSound() {
-      playTone(660, 'triangle', 0.09, 0, 0.08);
-      playTone(880, 'triangle', 0.12, 0.06, 0.08);
-    }
-
-    function playHitSound() {
-      playTone(220, 'sawtooth', 0.18, 0, 0.12);
-      playTone(150, 'sawtooth', 0.25, 0.1, 0.12);
-    }
-
-    function playKissMelody() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5];
-      notes.forEach((n, idx) => {
-        playTone(n, 'sine', 0.35, idx * 0.16, 0.11);
-      });
-      playTone(950, 'sine', 0.07, 0.35, 0.16);
-      playTone(1350, 'sine', 0.09, 0.40, 0.16);
-    }
-
-    soundToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      soundEnabled = !soundEnabled;
-      soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
-    });
-
-    const GROUND_Y = 295;
-    let gameState = 'START';
-    let score = 0;
-    let speed = CONFIG.baseSpeed;
-    let frameCount = 0;
-    let nextRockTimer = 0;
-    let kissTimer = 0;
-    let letterAutoOpened = false;
-
-    const gabriel = {
-      x: 110,
-      y: GROUND_Y,
-      width: 38,
-      height: 58,
-      vy: 0,
-      grounded: true,
-      runCycle: 0
-    };
-
-    const clara = {
-      x: 880,
-      y: GROUND_Y,
-      active: false,
-      waveCycle: 0
-    };
-
-    let rocks = [];
-    let clouds = [
-      { x: 120, y: 55, scale: 1.0, speed: 0.4 },
-      { x: 420, y: 40, scale: 0.8, speed: 0.3 },
-      { x: 700, y: 70, scale: 1.15, speed: 0.5 }
-    ];
-    let bgHearts = [];
-    let particles = [];
-
-    function spawnHeartParticle(x, y, big = false) {
-      particles.push({
-        x,
-        y,
-        vx: (Math.random() - 0.5) * (big ? 2.6 : 1.5),
-        vy: -1.4 - Math.random() * (big ? 2.4 : 1.5),
-        size: big ? 12 + Math.random() * 8 : 7 + Math.random() * 6,
-        alpha: 1,
-        color: Math.random() > 0.35 ? '#ff4d6d' : '#ff8fa3'
-      });
-    }
-
-    function resetGame() {
-      ensureAudio();
-      score = 0;
-      speed = CONFIG.baseSpeed;
-      frameCount = 0;
-      nextRockTimer = 55;
-      kissTimer = 0;
-      letterAutoOpened = false;
-      rocks = [];
-      particles = [];
-
-      gabriel.x = 110;
-      gabriel.y = GROUND_Y;
-      gabriel.vy = 0;
-      gabriel.grounded = true;
-      gabriel.runCycle = 0;
-
-      clara.x = 880;
-      clara.y = GROUND_Y;
-      clara.active = false;
-
-      updateHUD();
-      startOverlay.classList.add('hidden');
-      gameOverOverlay.classList.add('hidden');
-      letterModal.classList.remove('visible');
-      kissActionBar.classList.remove('visible');
-      gameState = 'PLAYING';
-    }
-
-    function replayKissScene() {
-      letterModal.classList.remove('visible');
-      letterAutoOpened = true;
-      gabriel.x = 180;
-      gabriel.y = GROUND_Y;
-      gabriel.vy = 0;
-      gabriel.grounded = true;
-      clara.x = 560;
-      clara.y = GROUND_Y;
-      clara.active = true;
-      kissTimer = 0;
-      particles = [];
-      gameState = 'MEETING';
-      kissActionBar.classList.add('visible');
-    }
-
-    function updateHUD() {
-      scoreText.textContent = score;
-      const pct = Math.min(100, (score / CONFIG.targetScore) * 100);
-      progressBar.style.width = pct + '%';
-    }
-
-    function jump() {
-      if (gameState !== 'PLAYING') return;
-      if (gabriel.grounded) {
-        gabriel.vy = CONFIG.jumpForce;
-        gabriel.grounded = false;
-        playJumpSound();
-        for (let i = 0; i < 4; i++) {
-          spawnHeartParticle(gabriel.x + 15, GROUND_Y - 5);
-        }
-      }
-    }
-
-    function bindButton(id, handler) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        handler();
-      });
-    }
-
-    bindButton('startBtn', resetGame);
-    bindButton('retryBtn', resetGame);
-    bindButton('playAgainBtn', resetGame);
-    bindButton('replayKissBtn', replayKissScene);
-    bindButton('openLetterNowBtn', () => {
-      letterModal.classList.add('visible');
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-        e.preventDefault();
-        if (gameState === 'START' || gameState === 'GAMEOVER') {
-          resetGame();
-        } else {
-          jump();
-        }
-      }
-    });
-
-    document.getElementById('gameContainer').addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      if (gameState === 'PLAYING') {
-        jump();
-      }
-    });
-
-    function drawHeartShape(x, y, size, color, alpha = 1) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      const topCurveHeight = size * 0.3;
-      ctx.moveTo(x, y + topCurveHeight);
-      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
-      ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.15, x, y + size);
-      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.15, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
-      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawCloud(cloud) {
-      ctx.save();
-      ctx.translate(cloud.x, cloud.y);
-      ctx.scale(cloud.scale, cloud.scale);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.beginPath();
-      ctx.arc(0, 0, 20, 0, Math.PI * 2);
-      ctx.arc(22, -6, 25, 0, Math.PI * 2);
-      ctx.arc(46, 0, 19, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawLeg(x, y, angle) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = '#2b2d42';
-      roundRectPath(ctx, -4, 0, 8, 15, 3);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      roundRectPath(ctx, -4, 12, 11, 5, 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawNameTag(x, y, text, bgColor, textColor) {
-      ctx.font = 'bold 13px sans-serif';
-      const labelW = ctx.measureText(text).width + 18;
-      ctx.fillStyle = bgColor;
-      roundRectPath(ctx, x - labelW / 2, y, labelW, 22, 11);
-      ctx.fill();
-      ctx.strokeStyle = '#ffb3c1';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.fillStyle = textColor;
-      ctx.textAlign = 'center';
-      ctx.fillText(text, x, y + 15);
-    }
-
-    function drawGabriel(isKissing = false) {
-      const x = gabriel.x;
-      const y = gabriel.y;
-
-      ctx.save();
-      ctx.translate(x, y);
-
-      const shadowScale = Math.max(0.4, 1 - (GROUND_Y - y) / 160);
-      ctx.fillStyle = 'rgba(89, 13, 34, 0.16)';
-      ctx.beginPath();
-      ctx.ellipse(20, GROUND_Y - y + 2, 18 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      drawNameTag(20, -76, 'Gabriel', 'rgba(255, 255, 255, 0.94)', '#c9184a');
-
-      const legSwing = isKissing ? 0 : (gabriel.grounded ? Math.sin(gabriel.runCycle) * 8 : 6);
-      drawLeg(14, -16, legSwing * 0.08);
-      drawLeg(25, -16, -legSwing * 0.08);
-
-      ctx.fillStyle = '#3a86ff';
-      roundRectPath(ctx, 8, -38, 24, 24, 7);
-      ctx.fill();
-      drawHeartShape(20, -31, 9, '#ffccd5');
-
-      ctx.save();
-      ctx.translate(20, -33);
-      if (isKissing) {
-        ctx.rotate(-0.65);
-        ctx.fillStyle = '#ffcdb2';
-        roundRectPath(ctx, 0, -3, 19, 6, 3);
-        ctx.fill();
-      } else {
-        ctx.rotate(gabriel.grounded ? -Math.sin(gabriel.runCycle) * 0.5 : -0.6);
-        ctx.fillStyle = '#ffcdb2';
-        roundRectPath(ctx, -3, 0, 6, 15, 3);
-        ctx.fill();
-      }
-      ctx.restore();
-
-      ctx.save();
-      ctx.translate(20, -49);
-      if (isKissing) ctx.rotate(0.16);
-
-      ctx.fillStyle = '#ffcdb2';
-      ctx.beginPath();
-      ctx.arc(0, 0, 14, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#3d251e';
-      ctx.beginPath();
-    
+      
