@@ -8,14 +8,9 @@
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap');
 
     :root {
-      --bg-top: #ffd6e0;
-      --bg-mid: #ffe8d6;
-      --bg-bottom: #fff1e6;
       --primary: #ff4d6d;
       --primary-dark: #c9184a;
-      --accent: #ff8fa3;
       --text: #590d22;
-      --card-bg: rgba(255, 255, 255, 0.94);
     }
 
     * {
@@ -24,6 +19,7 @@
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -143,7 +139,7 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(255, 240, 243, 0.85);
+      background: rgba(255, 240, 243, 0.88);
       backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
@@ -152,12 +148,11 @@
       text-align: center;
       padding: 24px;
       z-index: 10;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
 
     .overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
+      display: none;
     }
 
     .overlay h1 {
@@ -186,6 +181,7 @@
       font-weight: 600;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -208,43 +204,33 @@
       padding: 10px 20px;
     }
 
-    /* Botão flutuante durante cena do beijo */
     .kiss-action-bar {
       position: absolute;
       bottom: 14px;
       right: 16px;
       z-index: 8;
-      display: flex;
+      display: none;
       gap: 8px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
     }
 
     .kiss-action-bar.visible {
-      opacity: 1;
-      pointer-events: auto;
+      display: flex;
     }
 
-    /* Carta Romântica Final */
     .letter-modal {
       position: absolute;
       inset: 0;
       background: rgba(89, 13, 34, 0.55);
       backdrop-filter: blur(5px);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 20;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
     }
 
     .letter-modal.visible {
-      opacity: 1;
-      pointer-events: auto;
+      display: flex;
     }
 
     .letter-card {
@@ -259,11 +245,11 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(89, 13, 34, 0.35);
       position: relative;
-      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.8); opacity: 0; }
+      0% { transform: scale(0.85); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
@@ -339,49 +325,43 @@
             <div class="progress-bar-fill" id="progressBar"></div>
           </div>
         </div>
-        <button class="sound-btn" id="soundToggle" title="Ativar/Desativar som">🔊</button>
+        <button class="sound-btn" id="soundToggle" type="button" title="Ativar/Desativar som">🔊</button>
       </div>
     </div>
 
     <div class="canvas-container" id="gameContainer">
       <canvas id="gameCanvas" width="820" height="360"></canvas>
 
-      <!-- Tela Inicial -->
       <div class="overlay" id="startOverlay">
         <h1>Feliz Aniversário, Gabriel! 🎉</h1>
         <p>Ajude o Gabriel a pular <strong>25 pedras</strong> no caminho para encontrar a Clara e desbloquear sua surpresa especial!</p>
-        <button class="btn" id="startBtn">Começar Aventura 💖</button>
+        <button class="btn" id="startBtn" type="button">Começar Aventura 💖</button>
       </div>
 
-      <!-- Tela de Game Over -->
       <div class="overlay hidden" id="gameOverOverlay">
         <h1>Ops! Tropeçou na pedra 😅</h1>
         <p id="failMessage">Você pulou 0 de 25 pedras. Não desista, a Clara está te esperando!</p>
-        <button class="btn" id="retryBtn">Tentar Novamente 💪</button>
+        <button class="btn" id="retryBtn" type="button">Tentar Novamente 💪</button>
       </div>
 
-      <!-- Botão para abrir a carta durante a cena do beijo -->
       <div class="kiss-action-bar" id="kissActionBar">
-        <button class="btn" id="openLetterNowBtn" style="padding: 9px 18px; font-size: 0.95rem;">Abrir Carta 💌</button>
+        <button class="btn" id="openLetterNowBtn" type="button" style="padding: 9px 18px; font-size: 0.95rem;">Abrir Carta 💌</button>
       </div>
 
-      <!-- Carta Secreta de Aniversário -->
       <div class="letter-modal" id="letterModal">
         <div class="letter-card">
           <span class="letter-badge">💌 Surpresa Desbloqueada!</span>
           <h2>Feliz Aniversário, Meu Amor! 🎂❤️</h2>
           <div class="letter-body">
-            <!-- ========================================================= -->
-            <!-- EDITE AQUI A SUA MENSAGEM ROMÂNTICA PARA O GABRIEL!       -->
-            <!-- ========================================================= -->
+            <!-- EDITE AQUI A SUA MENSAGEM ROMÂNTICA PARA O GABRIEL! -->
             <p>Oi, Gabriel! Se você chegou até aqui, conseguiu vencer todos os obstáculos — exatamente como faz na vida, com esse seu jeito incrível que me faz admirar você cada dia mais.</p>
             <p>Hoje é o seu dia, e eu só quero agradecer por cada risada, cada abraço e por tornar os meus dias muito mais leves e felizes. Que esse novo ciclo realize todos os seus sonhos!</p>
             <p>Eu te amo infinitamente! Feliz aniversário! 💖✨</p>
             <div class="letter-signature">Com todo o meu amor, Clara 💕</div>
           </div>
           <div class="letter-buttons">
-            <button class="btn btn-secondary" id="replayKissBtn">Rever o Beijo 💑</button>
-            <button class="btn" id="playAgainBtn">Jogar de Novo 🔄</button>
+            <button class="btn btn-secondary" id="replayKissBtn" type="button">Rever o Beijo 💑</button>
+            <button class="btn" id="playAgainBtn" type="button">Jogar de Novo 🔄</button>
           </div>
         </div>
       </div>
@@ -393,15 +373,12 @@
   </div>
 
   <script>
-    // =========================================================
-    // CONFIGURAÇÕES DO JOGO (Você pode ajustar aqui!)
-    // =========================================================
     const CONFIG = {
-      targetScore: 25,       // Quantidade de pedras para vencer
-      gravity: 0.68,         // Gravidade do pulo
-      jumpForce: -13.2,      // Força do pulo
-      baseSpeed: 5.4,        // Velocidade inicial
-      maxSpeed: 8.6          // Velocidade máxima
+      targetScore: 25,
+      gravity: 0.68,
+      jumpForce: -13.2,
+      baseSpeed: 5.4,
+      maxSpeed: 8.6
     };
 
     const canvas = document.getElementById('gameCanvas');
@@ -415,30 +392,48 @@
     const kissActionBar = document.getElementById('kissActionBar');
     const soundToggle = document.getElementById('soundToggle');
 
-    // =========================================================
-    // SISTEMA DE ÁUDIO (Web Audio API - sem arquivos externos)
-    // =========================================================
+    // Helper compatível com todos os navegadores
+    function roundRectPath(c, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + radius, y);
+      c.arcTo(x + w, y, x + w, y + h, radius);
+      c.arcTo(x + w, y + h, x, y + h, radius);
+      c.arcTo(x, y + h, x, y, radius);
+      c.arcTo(x, y, x + w, y, radius);
+      c.closePath();
+    }
+
     let soundEnabled = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
-    function playTone(freq, type, duration, delay = 0, volume = 0.12) {
-      if (!soundEnabled) return;
+    function ensureAudio() {
+      if (!soundEnabled || !AudioCtx) return null;
       if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
 
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    function playTone(freq, type, duration, delay = 0, volume = 0.12) {
+      try {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
 
-      gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        gain.gain.setValueAtTime(volume, ac.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + duration);
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(audioCtx.currentTime + delay);
-      osc.stop(audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(ac.currentTime + delay);
+        osc.stop(ac.currentTime + delay + duration);
+      } catch (_) {}
     }
 
     function playJumpSound() {
@@ -457,12 +452,10 @@
     }
 
     function playKissMelody() {
-      // Melodia romântica + som fofo de beijo
       const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5];
       notes.forEach((n, idx) => {
         playTone(n, 'sine', 0.35, idx * 0.16, 0.11);
       });
-      // Estalinho fofo do beijo
       playTone(950, 'sine', 0.07, 0.35, 0.16);
       playTone(1350, 'sine', 0.09, 0.40, 0.16);
     }
@@ -473,11 +466,8 @@
       soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
     });
 
-    // =========================================================
-    // ESTADO DO JOGO
-    // =========================================================
     const GROUND_Y = 295;
-    let gameState = 'START'; // START, PLAYING, GAMEOVER, MEETING, KISSING
+    let gameState = 'START';
     let score = 0;
     let speed = CONFIG.baseSpeed;
     let frameCount = 0;
@@ -524,6 +514,7 @@
     }
 
     function resetGame() {
+      ensureAudio();
       score = 0;
       speed = CONFIG.baseSpeed;
       frameCount = 0;
@@ -553,7 +544,7 @@
 
     function replayKissScene() {
       letterModal.classList.remove('visible');
-      letterAutoOpened = true; // Não reabre sozinho para poderem admirar à vontade
+      letterAutoOpened = true;
       gabriel.x = 180;
       gabriel.y = GROUND_Y;
       gabriel.vy = 0;
@@ -585,7 +576,23 @@
       }
     }
 
-    // Controles de Teclado e Toque
+    function bindButton(id, handler) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handler();
+      });
+    }
+
+    bindButton('startBtn', resetGame);
+    bindButton('retryBtn', resetGame);
+    bindButton('playAgainBtn', resetGame);
+    bindButton('replayKissBtn', replayKissScene);
+    bindButton('openLetterNowBtn', () => {
+      letterModal.classList.add('visible');
+    });
+
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
         e.preventDefault();
@@ -598,23 +605,12 @@
     });
 
     document.getElementById('gameContainer').addEventListener('pointerdown', (e) => {
-      if (e.target.tagName === 'BUTTON') return;
+      if (e.target.closest('button')) return;
       if (gameState === 'PLAYING') {
         jump();
       }
     });
 
-    document.getElementById('startBtn').addEventListener('click', resetGame);
-    document.getElementById('retryBtn').addEventListener('click', resetGame);
-    document.getElementById('playAgainBtn').addEventListener('click', resetGame);
-    document.getElementById('replayKissBtn').addEventListener('click', replayKissScene);
-    document.getElementById('openLetterNowBtn').addEventListener('click', () => {
-      letterModal.classList.add('visible');
-    });
-
-    // =========================================================
-    // DESENHO DOS PERSONAGENS E CENÁRIO
-    // =========================================================
     function drawHeartShape(x, y, size, color, alpha = 1) {
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -649,22 +645,19 @@
       ctx.translate(x, y);
       ctx.rotate(angle);
       ctx.fillStyle = '#2b2d42';
-      ctx.beginPath();
-      ctx.roundRect(-4, 0, 8, 15, 3);
+      roundRectPath(ctx, -4, 0, 8, 15, 3);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.roundRect(-4, 12, 11, 5, 2);
+      roundRectPath(ctx, -4, 12, 11, 5, 2);
       ctx.fill();
       ctx.restore();
     }
 
     function drawNameTag(x, y, text, bgColor, textColor) {
-      ctx.font = 'bold 13px Fredoka, sans-serif';
+      ctx.font = 'bold 13px sans-serif';
       const labelW = ctx.measureText(text).width + 18;
       ctx.fillStyle = bgColor;
-      ctx.beginPath();
-      ctx.roundRect(x - labelW / 2, y, labelW, 22, 11);
+      roundRectPath(ctx, x - labelW / 2, y, labelW, 22, 11);
       ctx.fill();
       ctx.strokeStyle = '#ffb3c1';
       ctx.lineWidth = 1.5;
@@ -675,7 +668,6 @@
       ctx.fillText(text, x, y + 15);
     }
 
-    // Desenho do Gabriel
     function drawGabriel(isKissing = false) {
       const x = gabriel.x;
       const y = gabriel.y;
@@ -683,7 +675,47 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Sombra no chão
       const shadowScale = Math.max(0.4, 1 - (GROUND_Y - y) / 160);
       ctx.fillStyle = 'rgba(89, 13, 34, 0.16)';
-      ctx.beginPath
+      ctx.beginPath();
+      ctx.ellipse(20, GROUND_Y - y + 2, 18 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawNameTag(20, -76, 'Gabriel', 'rgba(255, 255, 255, 0.94)', '#c9184a');
+
+      const legSwing = isKissing ? 0 : (gabriel.grounded ? Math.sin(gabriel.runCycle) * 8 : 6);
+      drawLeg(14, -16, legSwing * 0.08);
+      drawLeg(25, -16, -legSwing * 0.08);
+
+      ctx.fillStyle = '#3a86ff';
+      roundRectPath(ctx, 8, -38, 24, 24, 7);
+      ctx.fill();
+      drawHeartShape(20, -31, 9, '#ffccd5');
+
+      ctx.save();
+      ctx.translate(20, -33);
+      if (isKissing) {
+        ctx.rotate(-0.65);
+        ctx.fillStyle = '#ffcdb2';
+        roundRectPath(ctx, 0, -3, 19, 6, 3);
+        ctx.fill();
+      } else {
+        ctx.rotate(gabriel.grounded ? -Math.sin(gabriel.runCycle) * 0.5 : -0.6);
+        ctx.fillStyle = '#ffcdb2';
+        roundRectPath(ctx, -3, 0, 6, 15, 3);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(20, -49);
+      if (isKissing) ctx.rotate(0.16);
+
+      ctx.fillStyle = '#ffcdb2';
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#3d251e';
+      ctx.beginPath();
+    
