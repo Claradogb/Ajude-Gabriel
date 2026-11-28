@@ -1,128 +1,270 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aventura do Gabriel 💖</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-    body {
-      font-family: system-ui, sans-serif;
-      background: #ffd6e0;
-      color: #590d22;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-    .box {
-      width: 100%;
-      max-width: 780px;
-      background: #fff;
-      border: 3px solid #ff8fa3;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-    .topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: #ffe5ec;
-      font-weight: 700;
-    }
-    .tela { position: relative; width: 100%; aspect-ratio: 16/7; background: #ffe8d6; }
-    canvas { width: 100%; height: 100%; display: block; }
-    .sobreposto {
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 240, 243, 0.92);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      gap: 12px;
-    }
-    .escondido { display: none !important; }
-    .btn {
-      background: #ff4d6d;
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .carta {
-      position: fixed;
-      inset: 0;
-      background: rgba(89, 13, 34, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 30;
-    }
-    .carta.aberta { display: flex; }
-    .carta-caixa {
-      background: #fffdf9;
-      border: 3px solid #ff8fa3;
-      border-radius: 18px;
-      max-width: 500px;
-      width: 100%;
-      padding: 22px;
-      text-align: center;
-    }
-    .carta-texto {
-      text-align: left;
-      background: #fff5f7;
-      padding: 14px;
-      border-radius: 12px;
-      margin: 14px 0;
-      line-height: 1.5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arena do Gabriel</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <div class="box">
-    <div class="topo">
-      <span>🎂 Aniversário do Gabriel</span>
-      <span>🪨 Pedras: <strong id="pontos">0</strong>/25</span>
-    </div>
-    <div class="tela" onclick="pular()">
-      <canvas id="jogo" width="780" height="340"></canvas>
-      <div class="sobreposto" id="inicioTela">
-        <h2>Feliz Aniversário, Gabriel! 🎉</h2>
-        <p>Pule <strong>25 pedras</strong> para encontrar a Clara e abrir sua mensagem!</p>
-        <button class="btn" type="button" onclick="event.stopPropagation(); comecar()">Começar Aventura 💖</button>
-      </div>
-      <div class="sobreposto escondido" id="fimTela">
-        <h2>Ops! Tropeçou 😅</h2>
-        <p id="msgFim">Tente de novo!</p>
-        <button class="btn" type="button" onclick="event.stopPropagation(); comecar()">Tentar Novamente 💪</button>
-      </div>
-    </div>
-  </div>
 
-  <div class="carta" id="modalCarta">
-    <div class="carta-caixa">
-      <h2>Feliz Aniversário, Meu Amor! 🎂❤️</h2>
-      <div class="carta-texto">
-        <!-- EDITE AQUI A SUA MENSAGEM PARA O GABRIEL -->
-        <p>Parabéns, Gabriel! Você venceu as 25 pedras e chegou até a Clara.</p>
-        <p>Que o seu novo ano seja cheio de alegria, conquistas e muito amor. Eu te amo!</p>
-        <p><strong>Com amor, Clara 💕</strong></p>
-      </div>
-      <button class="btn" type="button" onclick="comecar()">Jogar de Novo 🔄</button>
-    </div>
-  </div>
+<!-- ========================= -->
+<!-- TELA INICIAL -->
+<!-- ========================= -->
 
-  <script src="jogo.js"></script>
+<div id="menu">
+
+    <h1>🏆 Arena do Gabriel 🏆</h1>
+
+    <p>
+        Derrote o robô utilizando seus amigos!
+    </p>
+
+    <button id="btnJogar">
+        ▶ Jogar
+    </button>
+
+</div>
+
+<!-- ========================= -->
+<!-- HUD -->
+<!-- ========================= -->
+
+<div id="hud">
+
+    <div class="vida">
+
+        <span>❤️ Você</span>
+
+        <div class="barra">
+
+            <div id="vidaPlayer"></div>
+
+        </div>
+
+    </div>
+
+    <div id="cronometro">
+        03:00
+    </div>
+
+    <div class="vida">
+
+        <span>🤖 Robô</span>
+
+        <div class="barra">
+
+            <div id="vidaRobo"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ARENA -->
+<!-- ========================= -->
+
+<div id="arena">
+
+<!-- CAMPO DO ROBÔ -->
+
+<div id="ladoRobo">
+
+<div class="torre pequena" id="torreRoboEsquerda"></div>
+
+<div class="torre principal" id="torreRoboPrincipal"></div>
+
+<div class="torre pequena" id="torreRoboDireita"></div>
+
+</div>
+
+<!-- RIO -->
+
+<div id="rio"></div>
+
+<!-- CAMPO DO PLAYER -->
+
+<div id="ladoPlayer">
+
+<div class="torre pequena" id="torrePlayerEsquerda"></div>
+
+<div class="torre principal" id="torrePlayerPrincipal"></div>
+
+<div class="torre pequena" id="torrePlayerDireita"></div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- PERSONAGENS -->
+<!-- ========================= -->
+
+<div id="personagens">
+
+<div id="gabriel" class="personagem">
+<img src="imagens/gabriel.png">
+<p>Gabriel</p>
+</div>
+
+<div id="clara" class="personagem">
+<img src="imagens/clara.png">
+<p>Clara</p>
+</div>
+
+<div id="nicholas" class="personagem">
+<img src="imagens/nicholas.png">
+<p>Nicholas</p>
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARTAS -->
+<!-- ========================= -->
+
+<div id="cartas">
+
+<div class="carta" data-card="gabriel">
+
+<img src="imagens/gabriel.png">
+
+<h3>Gabriel</h3>
+
+<p>Custo: 5</p>
+
+</div>
+
+<div class="carta" data-card="clara">
+
+<img src="imagens/clara.png">
+
+<h3>Clara</h3>
+
+<p>Custo: 3</p>
+
+</div>
+
+<div class="carta" data-card="nicholas">
+
+<img src="imagens/nicholas.png">
+
+<h3>Nicholas</h3>
+
+<p>Custo: 2</p>
+
+</div>
+
+<div class="carta especial">
+
+⭐ Especial ⭐
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ELIXIR -->
+<!-- ========================= -->
+
+<div id="elixir">
+
+<p>Elixir</p>
+
+<div id="barraElixir">
+
+<div id="valorElixir"></div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- PLACAR -->
+<!-- ========================= -->
+
+<div id="placar">
+
+<div>
+
+👑 Você
+
+<span id="coroasPlayer">
+0
+</span>
+
+</div>
+
+<div>
+
+🤖 Robô
+
+<span id="coroasRobo">
+0
+</span>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TELA FINAL -->
+<!-- ========================= -->
+
+<div id="fim">
+
+<h1 id="resultado">
+Vitória!
+</h1>
+
+<button id="jogarNovamente">
+
+Jogar Novamente
+
+</button>
+
+</div>
+
+<!-- ========================= -->
+<!-- ÁUDIOS -->
+<!-- ========================= -->
+
+<audio id="somAtaque" src="sons/ataque.mp3"></audio>
+
+<audio id="somVitoria" src="sons/vitoria.mp3"></audio>
+
+<audio id="somDerrota" src="sons/derrota.mp3"></audio>
+
+<audio id="musica" src="sons/musica.mp3" loop></audio>
+
+<!-- ========================= -->
+<!-- SCRIPTS -->
+<!-- ========================= -->
+
+<script src="personagens.js"></script>
+
+<script src="arena.js"></script>
+
+<script src="combate.js"></script>
+
+<script src="cartas.js"></script>
+
+<script src="robo.js"></script>
+
+<script src="efeitos.js"></script>
+
+<script src="audio.js"></script>
+
+<script src="script.js"></script>
+
 </body>
-</html>
 
-      
+</html>
